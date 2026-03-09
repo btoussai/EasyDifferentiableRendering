@@ -1,0 +1,10 @@
+Debug/*
+Release/*
+shaderCache/*
+win_binaries/shaderCache/*
+.cproject
+.project
+.settings/*
+decompressed_datasets/*
+libs/*
+libs_install/*

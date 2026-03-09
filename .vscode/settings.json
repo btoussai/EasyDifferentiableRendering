@@ -1,0 +1,5 @@
+{
+    "cmake.configureSettings": {
+        "CMAKE_PREFIX_PATH": "C:/Users/Briac/git/EasyDifferentiableRendering/libs_install"
+    },
+}

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Readme.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>/!\ Open the pdf version of this document if the equations aren't displayed properly.</p>
+<h1 id="easy-differentiable-rendering">Easy Differentiable Rendering</h1>
+<p>This repository contains a basic implementation of a differentiable volumetric rendering algorithm, and aims to be as simple as possible.</p>
+<p><img src="readme_images/window.png" alt=""></p>
+<h1 id="what-is-differentiable-rendering">What is differentiable rendering?</h1>
+<p>You are probably familiar with rendering, which is the process of creating an image from basic primitives such as textured meshes. In general, we want the rendering process to be physically-based, in order to obtain images that are undistinguishable from real-world pictures. Differentiable rendering, also called inverse rendering, aims to do the opposite of rendering. We would like to recover a 3D object just from 2D pictures of a real-world object. The word &quot;differentiable&quot; is important. It means that the rendering process we aim to reverse should be differentiable. The rendering process can be thought of as a big function, whose input is some representation of a scene (lights, meshes, textures, etc...) and whose output is a 2D image. Then, differentiability means that we can compute partial derivatives of this big function with respect to any of its inputs. For instance, we want to be able to compute how the rendered image will change when slighly modifying the intensity of a light, its color, location, or even deforming an object.</p>
+<p>Popular renderers such as Blender produce images with ray-tracing, they bounce rays of lights in a virtual scene to approximate light physics. Unfortunately, ray-tracing is very computationally intensive and it is difficult to compute partial derivatives due to its recursive and stochastic nature.</p>
+<p>Thus, we would like to find a simpler rendering process than can be differentiated without too much trouble. The most popular option among state-of-the-art papers is to use volumetric rendering. Here, the scene isn't made of discrete objects such as meshes and light sources. Instead, the scene is made of a cloud-like medium that emits and absorbs light (just like a cloud) but does not scatter light. This assumption is very important since scattering is very intensive to compute and involves recursion, just like ray-tracing. The rendering function becomes a trivial loop under these assumptions:</p>
+<pre class="hljs"><code><div><span class="hljs-function">vec4 <span class="hljs-title">render</span><span class="hljs-params">(vec3 cam_pos, vec3 ray, <span class="hljs-keyword">float</span> t_min, <span class="hljs-keyword">float</span> t_max)</span></span>{
+    vec3 C = vec3(<span class="hljs-number">0.0f</span>); <span class="hljs-comment">// accumulated color</span>
+    <span class="hljs-keyword">float</span> T = <span class="hljs-number">1.0f</span>;      <span class="hljs-comment">// transmittance</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">float</span> t=t_min; t &lt; t_max &amp;&amp; T &gt; <span class="hljs-number">1.0E-3</span>f; t += <span class="hljs-built_in">step</span>){
+        vec3 world_pos = cam_pos + t * ray;
+        transparency, color = sampleVolume(world_pos);
+        C += color * (<span class="hljs-number">1.0f</span> - transparency) * T;
+        T *= transparency;
+    }
+    <span class="hljs-keyword">return</span> vec4(C, T);
+}
+</div></code></pre>
+<p>The above function shoots a ray in the cloud-like medium of the scene and accumulates color and opacity by sampling the volume at regular intervals. If we unroll the loop, we obtain a polynomial that can be differentiated without too much trouble, as we will see in the following sections.</p>
+<p>The most famous paper on the subject is <a href="https://www.matthewtancik.com/nerf">NeRF (Neural Radiance Fields)</a> which uses a very similar rendering function. In their case, the cloud-like scene is parameterized by neural networks which are flexible and convenient but take a long time to train. Instead, for simplicity, we will parameterize the scene by a voxel grid. Each voxel will store 4 values: an rgb color triplet and a transparency value. All the voxels are arranged in a regular 3D grid which makes sampling at any location extremely simple.</p>
+<h1 id="why-differentability-matters">Why differentability matters</h1>
+<p>You're probably wondering why we require the rendering process to be differentiable, and here is why. Remember the problem we are trying to solve: we have pictures of an object and we would like to obtain a 3D representation of it, by inversing some rendering function of our choice. Additionally, we also assume that we now the location, rotation and focal length of the cameras for each of the pictures (for reference, these can be obtained with a structure from motion software such as the well-known <a href="https://github.com/colmap/colmap">colmap</a>). Inversing the rendering function in the general case is probably impossible so we will use gradient descent, a widly known method in the context of machine learning.
+The idea is very simple:</p>
+<ul>
+<li>Find an initial solution. This initial solution generally does not have to be accurate. Here, we can simply initialize our voxel grid with black voxels having a low opacity, which is indeed a very poor solution.</li>
+<li>Quantify the current solution. This quantification of the error is called a loss function, or a penalty function. This function simply gives a score which should be high for bad solutions and should be lower for better solutions. Here we will use the (quadratic) photometric loss: $$Loss = || C_{render} - C_{img} ||^2 $$ We compare the color given by a pixel of the input images $C_{img}$, with the color $C_{render}$ that we obtain by calling our rendering function with a ray originating from that same pixel. If our volume contains voxels such that $C_{render}$ is close to $C_{img}$, the difference will be small and the loss function will give a small number. In practice, the loss function is obtained by summing the per-pixel errors over all the pixels of all the images that we have: $$ Loss = \sum_{images} \sum_{i,j} || C_{render}(i,j) - C_{img}(i,j) ||^2  $$</li>
+<li>Compute partial derivatives of the loss function with respect to the parameters. Consider a volume with 128^3 voxels, each having 4 values. That's over 8 million parameters! It may seem like a lot but we will derive a way to efficiently compute all these partial derivatives.</li>
+<li>Update the parameters in order to minimize the loss function: $$ \theta_i \longleftarrow \theta_i - \lambda\frac{\partial Loss}{\partial \theta_i} \qquad \forall i$$ where $\theta_i$ is the i-th parameter and $\lambda$ is the learning rate. Actually, we use an update scheme called the ADAM optimizer, which is much more efficient than standard gradient descent for high dimensional optimization problems.</li>
+<li>Repeat from step 2 until the error is low enough.</li>
+</ul>
+<p>As you can see, the loss function is based on our rendering equation, which needs to be differentiable so that we can compute partial derivatives. Now that we've covered the basics, you will be able to try it for yourself by reading the next section.</p>
+<h1 id="usage">Usage</h1>
+<p>Disclaimer: First of all, you will need an nvidia GPU (series &gt;= 2000) with recent drivers from nvidia with about 1GB of VRAM. Make sure that the program actually runs on the discrete GPU if you also have an integrated GPU. I opted for c++ and opengl for the viewer and the optimization loop. I'm using a few nvidia-only OpenGL extensions which is why an nvidia GPU is required (the reason why will be explained later). The good news is that you don't need to have anything installed besides the graphics driver to run the program and start playing with it (on Windows).</p>
+<p>Here is how the repository is organized:</p>
+<ul>
+<li>
+<p><strong>win_binaries/</strong> Contains precompiled binaries for Windows. Just run <em>EasyDifferentiableRendering.exe</em> and you're good to go.</p>
+</li>
+<li>
+<p><strong>datasets/</strong> Contains several datasets of images rendered with blender. Unzip somewhere convenient and start playing.</p>
+</li>
+<li>
+<p><strong>resources/shaders/differentiableRendering</strong> Contains all the OpenGL compute shaders which implement the forward and backward pass of the optimization. That's where the exciting stuff happens. The files have a *.cpp extensions so that you can open them with a regular c++ editor, even though they are written in glsl.</p>
+</li>
+<li>
+<p><strong>src/</strong> Contains the c++ code of the program which can be compiled using cmake. The only external dependency is glfw3. I compiled it with mingw <em>gcc11.3</em> but it should work with other compilers as well. You should be able to compile it on linux just as easily.</p>
+</li>
+<li>
+<p><strong>script/</strong> Contains a blender addon to generate your own dataset. See the addon section of this document for more details</p>
+</li>
+</ul>
+<p>To run the program, make sure that the current directory contains the folder <em>resources</em>. Then, drag-and-drop the file <em>scene_config.txt</em> of the dataset of your choice on the button &quot;Scene config file&quot; and click &quot;Load scene&quot;.
+<img src="readme_images/drag&amp;drop.png" alt=""></p>
+<p>Then, you can enable volumetric rendering by pressing &quot;V&quot;. Select the &quot;<em>alpha</em>&quot; radio button just below to show the initialized volume's transparency. The darker the color, the less transparent the volume is.
+<img src="readme_images/initialization.png" alt="">
+You can start the optimization by clicking the &quot;Repeat&quot; checkbox or by pressing &quot;R&quot;. You should see something like this after a few seconds:
+<img src="readme_images/converged_result.png" alt=""></p>
+<h1 id="how-it-works">How it works</h1>
+<p>The following sections will give an overview of how the problem of minimizing the photometric loss can be solved efficiently using a GPU. Don't hesitate to have a look at the code for implementation details.</p>
+<h2 id="the-rendering-equation">The rendering equation</h2>
+<p>Instead of considering the total photometric loss, let's focus on the loss given by a single ray for now. As explained before, we accumulate $N$ samples along the ray to form a color and a transmittance value. Here is what it looks like using math equations:
+$$Loss = || C_{render} - C_{img} ||^2 $$
+Our volumetric rendering equation is:
+$$ C_{render} = C_N  + T_N C_{background}$$
+Where $C_N$ is the integrated color given by the sum of the contributions of the samples (equivalent to the for-loop above):
+$$ C_N = \sum_{i=1}^N c_i (1 - \alpha_i) T_i$$
+The weighting factor $(1 - \alpha_i) T_i$ is accounting for visibility, so that samples occluded by the previous ones contribute less. The partial transmittance $T_i$ is given by the product of all the previous transparency values $\alpha_j$:
+$$ T_i = \prod_{j=1}^{j&lt;i}\alpha_j $$
+Note how we add the color of the background $C_{background}$ multiplied by the final transmittance value $T_N$. This blending helps to continuously estimate which parts of the images belong to the object and which parts belong to the background.
+The background can be obtained very easily with a multi-camera setup, by taking pictures when the acquisition room is empty. When taking images &quot;in the wild&quot; with a smartphone, we would have to rely on segmentation masks. These can be created by hand or with an A.I. such as <em><a href="https://segment-anything.com/">segment anything</a></em>. An alternative is to also reconstruct the background, by warping the whole world $\mathbb{R}^3$ into the finite bounds of the reconstruction volume $[-1, +1]^3$. This is a common practice to handle unbounded scenes.</p>
+<h2 id="partial-derivatives">Partial derivatives</h2>
+<p>The reconstruction problem we're trying to solve can be formulated as an optimization problem. We can solve it using (stochastic) gradient descent. All we have to do is to compute the partial derivatives of the loss with respect to all the samples colors $c_i$ and transparency values $\alpha_i$ accumulated along the ray. We will take advantage of the chain rule to break down the computation into smaller parts. Once this is done, we just have to multiply these simpler partial derivatives to obtain the completed partial derivatives.</p>
+<p>Before we start, here is a reminder on the notations used:</p>
+<ul>
+<li>The dimensions of all quantities are indicated between brackets: $[1\times3]$ denotes a row vector for instance.</li>
+<li>The derivative of a scalar with respect to a scalar is a scalar $[1\times1]$</li>
+<li>The derivative of a scalar with respect to a vector is a row vector $[1\times3]$</li>
+<li>The derivative of a vector with respect to a scalar is a column vector $[3\times1]$</li>
+<li>The derivative of a vector with respect to a vector is a matrix $[3\times3]$</li>
+</ul>
+<p>Note that vectors don't have a specific orientation (either row or column), only the partial derivatives do! That's because they actually are jacobian matrices, and their dimentions matter when we multiply them together.</p>
+<p>Let's start with the loss:
+$$Loss = || C_{render} - C_{img} ||^2 $$
+$$ \frac{\partial Loss}{\partial C_{render}} = 2 \cdot (C_{render} - C_{img}) \qquad [1 \times 3]$$
+Next comes the rendered color:
+$$ C_{render} = C_N  + T_N C_{background}$$
+$$ \frac{\partial C_{render}}{\partial C_N}  = I \qquad [3 \times 3]$$
+$$ \frac{\partial C_{render}}{\partial T_N}  = C_{background} \qquad [3 \times 1] $$
+Then comes the partial transmittance for the $k$-th sample:
+$$ T_k = \prod_{j=1}^{j&lt;k}\alpha_j $$
+$$ \frac{\partial T_k}{\partial \alpha_i} = \frac{T_k}{\alpha_i} \qquad [1\times1]$$
+We're assuming that $i&lt;k$ and that $\alpha_i&gt;0$. We can finally take care of the integrated color:
+$$ C_N = \sum_{i=1}^N c_i (1 - \alpha_i) T_i$$
+$$ \frac{\partial C_N}{\partial c_i} = (1 - \alpha_i) T_i \qquad \text{(diagonal matrix)  } [3\times3]$$
+$$ \frac{\partial C_N}{\partial \alpha_i} = - c_i T_i + \sum_{k=i+1}^N c_k (1 - \alpha_k) \frac{\partial T_k}{\partial \alpha_i} = - c_i T_i + \sum_{k=i+1}^N c_k (1 - \alpha_k) \frac{T_k}{\alpha_i} \qquad [3\times1]$$
+The last equation depends on all the samples following the $i$-th one which would be highly inefficient to compute. we can simplify this by reversing the dependency:
+$$ \frac{\partial C_N}{\partial \alpha_i} = - c_i T_i + \frac{1}{\alpha_i} \sum_{k=i+1}^N c_k (1 - \alpha_k) T_k = - c_i T_i + \frac{C_N - C_i}{\alpha_i} \qquad [3\times1]$$
+Now, the expression depends on the integrated color $C_N$ and the partial integrated color $C_i$. From this observation, we can derive a simple algorithm to compute and propagate all the partial derivatives.</p>
+<ul>
+<li>Forward pass: March into the volume to build the integrated color $C_N$ and the transmittance $T_N$ and write them to an intermediary buffer. This is the forward pass, which corresponds exactly with our rendering function.</li>
+<li>Compute $C_{render} = C_N + T_N C_{background}$ and the per pixel gradient $\frac{\partial Loss}{\partial C_{render}}$.</li>
+<li>Backward pass: March into the volume a second time to build the partial color $C_i$ and the partial transmittance $T_i$. Compute the partial derivatives using the expressions we derived above and multiply them together according to the chain rule: $$ \frac{\partial Loss}{\partial c_i} = \frac{\partial Loss}{\partial C_{render}} \cdot \frac{\partial C_{render}}{\partial C_N} \cdot \frac{\partial C_N}{\partial c_i} $$ $$ \frac{\partial Loss}{\partial \alpha_i} = \frac{\partial Loss}{\partial C_{render}} \cdot \left( \frac{\partial C_{render}}{\partial C_N} \cdot \frac{\partial C_N}{\partial \alpha_i} + \frac{\partial C_{render}}{\partial T_N} \cdot \frac{\partial T_N}{\partial \alpha_i} \right) $$</li>
+</ul>
+<p>We can check that the partial derivatives have correct dimensions:</p>
+<p>$$ \frac{\partial Loss}{\partial c_i} = [1\times3] [3\times3] [3\times3] =  [1\times3]$$
+$$ \frac{\partial Loss}{\partial \alpha_i} = [1\times3] \left([3\times3] [3\times1] + [3\times1] [1\times1]\right) = [1\times1]$$</p>
+<p>And after simplifying the matrix products we get this:
+$$ \frac{\partial Loss}{\partial c_i} = 2 (C_{render} - C_{img}) (1 - \alpha_i) T_i $$
+$$ \frac{\partial Loss}{\partial \alpha_i} = 2 (C_{render} - C_{img})^T (- c_i T_i + \frac{C_N - C_i}{\alpha_i} + C_{background} \frac{T_N}{\alpha_i}) $$</p>
+<p>The last expression can be further simplified to:
+$$ \frac{\partial Loss}{\partial \alpha_i} = 2 (C_{render} - C_{img})^T (- c_i T_i + \frac{C_{render} - C_i}{\alpha_i}) $$</p>
+<p>Now we can modify our rendering algorithm to also handle the backward pass in a single function with a boolean switch.</p>
+<pre class="hljs"><code><div><span class="hljs-function">vec4 <span class="hljs-title">render</span><span class="hljs-params">(vec3 cam_pos, vec3 ray, <span class="hljs-keyword">float</span> t_min, <span class="hljs-keyword">float</span> t_max)</span></span>{
+    vec3 C = vec3(<span class="hljs-number">0.0f</span>); <span class="hljs-comment">// accumulated color</span>
+    <span class="hljs-keyword">float</span> T = <span class="hljs-number">1.0f</span>;      <span class="hljs-comment">// transmittance</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">float</span> t=t_min; t &lt; t_max &amp;&amp; T &gt; <span class="hljs-number">1.0E-3</span>f; t += <span class="hljs-built_in">step</span>){
+        vec3 world_pos = cam_pos + t * ray;
+        transparency, color = sampleVolume(world_pos);
+        C += color * (<span class="hljs-number">1.0f</span> - transparency) * T;
+        <span class="hljs-keyword">if</span>(backward){
+            ... <span class="hljs-comment">// compute the partial derivatives</span>
+            <span class="hljs-keyword">const</span> vec4 gradient = vec4(dLoss_dcolor, dLoss_dtransparency);
+            writeGradients(worldPos, gradient); <span class="hljs-comment">// write the gradients to global memory</span>
+        }
+        T *= transparency;
+    }
+    <span class="hljs-keyword">return</span> vec4(C, T);
+}
+</div></code></pre>
+<h2 id="propagating-the-partial-derivatives">Propagating the partial derivatives</h2>
+<p>Shooting rays from all the pixels of all the cameras at each iteration of the gradient descent algorithm would give a very stable descent direction but would be very costly. Instead, a common practice is to perform stochastic gradient descent by sampling a few thousand rays completely randomly at each iteration. We can use one gpu thread per ray, each calling the render function with its own ray. However, we would still leave a lot of performance aside since gpu threads belonging to the same warp would sample from different locations in memory, which is very detrimental for cache coherency.
+To tackle that problem, we're going to use workgroups of 64 rays covering squares of 8x8 pixels, so that it fits into two warps. This way, neighboring threads will samples from neighboring voxels, and even share some due to tri-linear interpolation. Consequently, we randomly sample a few images at a time instead of selecting random rays.</p>
+<p>The last thing we must address to complete our forward and backward pass is the tri-linear interpolation operator. Here is how we could write the <em>sampleVolume</em> function:</p>
+<pre class="hljs"><code><div><span class="hljs-function">vec4 <span class="hljs-title">sampleVolume</span><span class="hljs-params">(<span class="hljs-keyword">const</span> vec3 worldPos, sampler3D voxels)</span></span>{
+	<span class="hljs-keyword">const</span> vec3 coord = (worldPos * <span class="hljs-number">0.5f</span> + <span class="hljs-number">0.5f</span>) * GridResolution - <span class="hljs-number">0.5f</span>;
+	<span class="hljs-keyword">const</span> vec3 f = fract(coord);
+	<span class="hljs-keyword">const</span> ivec3 texel = ivec3(coord);
+    vec4 value = vec4(<span class="hljs-number">0.0f</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">int</span> i=<span class="hljs-number">0</span>; i&lt;<span class="hljs-number">8</span>; i++){ <span class="hljs-comment">// iterate over the 8 nearest voxels</span>
+        <span class="hljs-comment">// convert i to an offset along the x,y,z axes</span>
+        <span class="hljs-keyword">const</span> ivec3 offset = ivec3(i&gt;&gt;<span class="hljs-number">0</span>,i&gt;&gt;<span class="hljs-number">1</span>,i&gt;&gt;<span class="hljs-number">2</span>)&amp;<span class="hljs-number">1</span>; 
+        <span class="hljs-comment">// compute the interpolation weights along the x,y,z axes</span>
+        <span class="hljs-keyword">const</span> vec3 W = mix(f, <span class="hljs-number">1.0f</span>-f, equal(offset, ivec3(<span class="hljs-number">0</span>))); 
+        <span class="hljs-comment">// perform the weighted sum</span>
+    	value += texelFetch(voxels, texel + offset, <span class="hljs-number">0</span>) * (W.x * W.y * W.z); 
+    }
+	<span class="hljs-keyword">return</span> value;
+}
+</div></code></pre>
+<p>We convert the world coordinate to a grid coordinate by mapping the $[-1, +1]^3$ interval to $[0, \text{GridResolution}]^3$. Then, we return a weighted sum of the 8 nearest voxels with a short for-loop. The voxel indices depend on the integer part of <em>coord</em> while the interpolation weights depend on the fractional part of <em>coord</em>. We could use the hardware texture filtering unit for an extra performance boost but we need to understand how it works so that we can compute the partial derivatives of this operator during the backward pass. In practice, we would use a sparse structure for our voxel grid so we wouldn't be able to rely on hardware filtering anyway. The backward pass is actually super easy: since each sample value is the result of a linear combination of 8 voxel values, we just have to weigh the gradient by the same weights and accumulate the result to global memory:</p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">writeGradients</span><span class="hljs-params">(<span class="hljs-keyword">const</span> vec3 worldPos, <span class="hljs-keyword">const</span> vec4 grads, layout(rgba16f) image3D voxelGrads)</span> </span>{
+	<span class="hljs-keyword">const</span> vec3 coord = (worldPos * <span class="hljs-number">0.5f</span> + <span class="hljs-number">0.5f</span>) * GridResolution - <span class="hljs-number">0.5f</span>;
+	<span class="hljs-keyword">const</span> vec3 f = fract(coord);
+	<span class="hljs-keyword">const</span> ivec3 texel = ivec3(coord);
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">int</span> i=<span class="hljs-number">0</span>; i&lt;<span class="hljs-number">8</span>; i++){ <span class="hljs-comment">// iterate over the 8 nearest voxels</span>
+        <span class="hljs-comment">// convert i to an offset along the x,y,z axes</span>
+        <span class="hljs-keyword">const</span> ivec3 offset = ivec3(i&gt;&gt;<span class="hljs-number">0</span>,i&gt;&gt;<span class="hljs-number">1</span>,i&gt;&gt;<span class="hljs-number">2</span>)&amp;<span class="hljs-number">1</span>;           
+        <span class="hljs-comment">// compute the interpolation weights along the x,y,z axes</span>
+        <span class="hljs-keyword">const</span> vec3 W = mix(f, <span class="hljs-number">1.0f</span>-f, equal(offset, ivec3(<span class="hljs-number">0</span>))); 
+        <span class="hljs-comment">// take the interpolation weight into account</span>
+        <span class="hljs-keyword">const</span> vec4 g = grads * (W.x * W.y * W.z);               
+        <span class="hljs-comment">// accumulate to global memory with an atomic add</span>
+        imageAtomicAdd(voxelGrads, texel + offset, f16vec4(g)); 
+    }
+}
+</div></code></pre>
+<p>As you can see, we iterate over exactly the same voxels as we do in the forward pass. We accumulate the gradients in an intermediary 3D grid named <em>voxelGrads</em>. Several threads could try to update the same voxel at the same time so we have to use an atomic addition. The OpenGL extension <em>GL_NV_shader_atomic_fp16_vector</em> provides such a functionality for a 4-component 3D textures through the <em>imageAtomicAdd</em> function. However, this functionality is restricted to 16 bit floats so we have to convert our <em>vec4</em> gradient to the <em>f16vec4</em> type. The loss of precision from the 32 bit to 16 bit conversion isn't a problem at all as long as the gradients aren't too small or too big. This doesn't happen as long as $\alpha$ is clampeed above a threshold since we divide by $\alpha$ when we compute the partial derivatives.</p>
+<p>We computed the gradients using a <strong>scattered write</strong> algorithm: the strategy is to allocate one GPU thread per ray, to compute partial derivatives with respect to all the sampled voxels and to accumulate the gradients to global memory using atomics. We could have achieved the same using a <strong>gathered read</strong> algorithm: the strategy would be to allocate one GPU thread per voxel, compute and accumulate partial derivatives with respect to all the rays which happen to touch the voxel of interest, then finally write the result to global memory only once. The second option does not rely on global memory atomics but requires a lot more memory to keep track of intermediary values needed to compute the partial derivatives. Instead, the first strategy requires almost no additional memory since the partial derivatives are all computed on the fly, as the rays march through the volume.
+The main weaknesses of the first approach is that global memory atomics are very bandwidth demanding and can suffer from contention when multiple thread try to write to the same voxel at once. We can address these issues by relying on the fact that we are performing a stochastic gradient descent:</p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">writeGradientsFast</span><span class="hljs-params">(<span class="hljs-keyword">const</span> vec3 worldPos, <span class="hljs-keyword">const</span> vec4 grads, layout(rgba16f) image3D voxelGrads)</span> </span>{
+	<span class="hljs-keyword">const</span> vec3 coord = (worldPos * <span class="hljs-number">0.5f</span> + <span class="hljs-number">0.5f</span>) * GridResolution - <span class="hljs-number">0.5f</span>;
+	<span class="hljs-keyword">const</span> ivec3 texel = ivec3(coord);
+    <span class="hljs-comment">// generate an independent pseudo-random integer for each thread</span>
+    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> index = rand() % <span class="hljs-number">8</span>; 
+    <span class="hljs-comment">// select the corresponding voxel</span>
+    <span class="hljs-keyword">const</span> ivec3 offset = ivec3(index&gt;&gt;<span class="hljs-number">0</span>,index&gt;&gt;<span class="hljs-number">1</span>,index&gt;&gt;<span class="hljs-number">2</span>)&amp;<span class="hljs-number">1</span>; 
+    <span class="hljs-comment">// accumulate to global memory only once</span>
+    imageAtomicAdd(voxelGrads, texel + offset, f16vec4(grads)); 
+}
+</div></code></pre>
+<p>We modify our <em>writeGradients</em> function to randomly select only one out of the 8 voxels to write the gradient to. The convergence is almost as good as what we get by writting 8 gradients instead of only one and the backward pass gets a 4X speedup from this small change! Ideally, the probability of selecting a particular voxel should be proportional to its interpolation weight but that's not very important for convergence.</p>
+<h2 id="performance">Performance</h2>
+<p>Here are a few performance metrics that I get on my laptop equipped with an RTX 3060 GPU:</p>
+<table>
+<thead>
+<tr>
+<th>Metric \ Dataset</th>
+<th>Bust</th>
+<th>Horse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward pass</td>
+<td>0.6 ms</td>
+<td>4.5 ms</td>
+</tr>
+<tr>
+<td>Pixel derivatives</td>
+<td>0.07 ms</td>
+<td>0.1 ms</td>
+</tr>
+<tr>
+<td>Backward pass</td>
+<td>1.7 ms</td>
+<td>17.0 ms</td>
+</tr>
+<tr>
+<td>Voxel derivatives</td>
+<td>0.2 ms</td>
+<td>1.3 ms</td>
+</tr>
+<tr>
+<td>ADAM</td>
+<td>0.4 ms</td>
+<td>2.4 ms</td>
+</tr>
+<tr>
+<td>PSNR</td>
+<td>36.3</td>
+<td>38.0</td>
+</tr>
+<tr>
+<td>VRAM</td>
+<td>110 MB</td>
+<td>760 MB</td>
+</tr>
+</tbody>
+</table>
+<p>The first dataset has 64 images at $128^2$ resolution and a volume of $128^3$ voxels, the second one has 128 images at $256^2$ resolution and $256^3$ voxels. I used a batch size of 5 images in both cases. The &quot;<em>Voxel derivatives</em>&quot; entry corresponds to the computation of a volumetric smoothness regularization of the form $Loss = \gamma ||\nabla f||^2_2$ while the &quot;<em>ADAM</em>&quot; entry corresponds to the update of the voxels using the well-known ADAM optimizer. Please refer to the code for more details. The second dataset has 4x as many rays per batch and 8x as many voxels in total than the first one. The performance scales mostly linearly with the number of voxels since the forward pass takes about 8x longer and the backward pass takes 10x longer for the second dataset.</p>
+<h2 id="further-improvements">Further Improvements</h2>
+<p>I hope I've been able to explain how differentiable rendering works in practice with this toy example. We could improve it in a few different ways:</p>
+<ul>
+<li>The rendering function is purely volumetric so it is not possible to extract high quality meshes from the opacity field with marching cubes. The main problem is that there is no well-defined boundary between the inside and the outside of the reconstruction. Note that almost all NeRF-like approaches suffer from this problem. We can address this issue quite neatly by optimizing a signed-distance field instead of an opacity field, refer to <a href="https://lingjie0206.github.io/papers/NeuS/">NeUS</a> for more details.</li>
+<li>Our rendering function cannot handle reflective objects since each voxel contains a single color. An easy way to introduce view-dependent colors is to use a spherical harmonics basis, as shown in <a href="https://alexyu.net/plenoxels/">plenoxels</a>. The idea is to parameterize the color of each sample by the view vector $v$, expanded into a low-degree polynomial basis: $c_i(v) = \sum_{k=0}^8 \beta_{i,k} Y_{lm}(v)$. The current tendency in the state-of-the-art papers is to use small neural network to parameterize the radiance: $c_i(v) = MLP(v, \Theta_i)$ where the features $\Theta_i$ are stored in a hierarchical voxel grid or in a hierarchy of hashtables (have a look at <a href="https://nvlabs.github.io/instant-ngp/">instant-ngp</a> for more details).</li>
+<li>We could improve the training times by a wide margin by using a coarse-to-fine scheme: the idea is to start with low-resolution images and a low-resolution grid and to progressively double the resolution when convergence is reached at the current level of detail. This strategy can be coupled with a sparse data structure for the voxel grid so that empty regions of space don't have to be allocated.</li>
+<li>Finally, as mentionned before, we could also support unbounded scene by warping the rays using a so-called inverted sphere parameterization.</li>
+</ul>
+<h1 id="blender-addon">Blender Addon</h1>
+<p>A blender addon is provided in <strong>scripts/</strong>.
+Copy the &quot;<strong>CreateDataset</strong>&quot; folder to the addon's folder of Blender. For instance, this folder is located here on my computer: <strong>C:\blender-3.6.1-windows-x64\3.6\scripts\addons</strong>. Make sure to restart blender or reload the addons once you've moved the addon. You will also have to enable it in the &quot;preferences&quot; panel. Here are the steps needed to generate your dataset:</p>
+<ul>
+<li>First make sure that your object fits in the $[-1, +1]^3$ range</li>
+<li>Add a camera named &quot;Camera&quot;</li>
+<li>Go to the object properties panel</li>
+<li>Scroll down and open the panel named &quot;Create NeRF Dataset&quot;</li>
+<li>Set the output path (the output folder should be empty)</li>
+<li>Set the number of images that you want, the focal length and dimensions of the images, etc...</li>
+<li>Select additional options if required</li>
+<li>Use an HDRI to light your object and serve as a background image</li>
+<li>Press &quot;Render images&quot;. The UI will be unresponsive while the rendering is in progress. You can run blender from the terminal if you want to follow the progress.</li>
+</ul>
+<p>The addon will first render backgrounds by hiding all the objects in the scene, then render the objects without the background. The camera will be placed automatically while rendering, so keeping the default focal length of 60mm is advised. Once all images are rendered, the addon will re-export the images by blending the foreground and background with the alpha-mask generated when rendering the object without the background.</p>
+<p><img src="readme_images/addon.png" alt=""></p>
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({ tex2jax: {inlineMath: [['$', '$']]}, messageStyle: "none" });
+</script>
+</body>
+</html>
